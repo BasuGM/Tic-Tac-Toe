@@ -1,6 +1,6 @@
 # Rally Grid
 
-Rally Grid is a local tic-tac-toe game built with the Next.js App Router and TypeScript. Play with someone on the same device or challenge the minimax CPU. The original [Rally Grid game](../rally/dist/index.html) served as the visual and gameplay reference.
+Rally Grid is a local tic-tac-toe game built with the Next.js App Router and TypeScript. Play with someone on the same device or challenge the minimax CPU. The original [Rally Grid game](rally/dist/index.html) served as the visual and gameplay reference.
 
 ## Screenshots
 
@@ -52,9 +52,9 @@ Open [http://127.0.0.1:4173](http://127.0.0.1:4173).
 
 ## Source map
 
-- [Game rules and minimax](app/game.ts) handle legal moves, winning lines, scores, and CPU move selection. The CPU searches future positions and chooses the best available outcome.
-- [Game UI](app/rally-grid.tsx) renders the board and controls, handles keyboard input and sound, and schedules CPU moves. Switching modes or restarting clears the pending timer. The reducer also checks the board associated with each CPU move before accepting it.
-- [Styles](app/globals.css) control the arcade theme, board sizing, and responsive layout. Desktop uses a compact layout below 850 CSS pixels in height. At widths of 700 CSS pixels and below, the scoreboard and controls stack below the board.
+- [Game rules and minimax](rally-next/app/game.ts) handle legal moves, winning lines, scores, and CPU move selection. The CPU searches future positions and chooses the best available outcome.
+- [Game UI](rally-next/app/rally-grid.tsx) renders the board and controls, handles keyboard input and sound, and schedules CPU moves. Switching modes or restarting clears the pending timer. The reducer also checks the board associated with each CPU move before accepting it.
+- [Styles](rally-next/app/globals.css) control the arcade theme, board sizing, and responsive layout. Desktop uses a compact layout below 850 CSS pixels in height. At widths of 700 CSS pixels and below, the scoreboard and controls stack below the board.
 
 ## Verify a change
 
@@ -80,8 +80,8 @@ Then use the browser for these checks. Cell names below use columns A–C from l
 
 ## GitHub Actions
 
-- [Next.js CI](../.github/workflows/nextjs.yml) runs on pushes and pull requests targeting `main`. It installs locked dependencies, lints, typechecks, runs the game tests, and builds the app.
-- [GitHub Pages](../.github/workflows/pages.yml) builds the static export with the Pages base path and deploys it from `main`. It runs on pushes to `main` and can also be started from the Actions tab. To activate deployment, set the repository's **Settings → Pages → Source** to **GitHub Actions**. [GitHub Pages setup](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+- [Next.js CI](.github/workflows/nextjs.yml) runs on pushes and pull requests targeting `main`. It installs locked dependencies, lints, typechecks, runs the game tests, and builds the app.
+- [GitHub Pages](.github/workflows/pages.yml) builds the static export with the Pages base path and deploys it from `main`. It runs on pushes to `main` and can also be started from the Actions tab. To activate deployment, set the repository's **Settings → Pages → Source** to **GitHub Actions**. [GitHub Pages setup](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
 
 To check the project-site asset paths locally, build with the repository's base path:
 
