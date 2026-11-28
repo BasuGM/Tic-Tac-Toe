@@ -14,7 +14,7 @@ Rally Grid is a local tic-tac-toe game built with the Next.js App Router and Typ
 
 ## Run locally
 
-Install Node.js 20.9 or newer with npm. From the workspace root, run:
+Use Node.js 22 (22.13 or newer) with npm. From the workspace root, run:
 
 ```sh
 cd rally-next
@@ -58,7 +58,16 @@ Open [http://127.0.0.1:4173](http://127.0.0.1:4173).
 
 ## Verify a change
 
-Run the production build, then use the browser for these checks. Cell names below use columns A–C from left to right and rows 1–3 from top to bottom.
+Use Node.js 22, the same major version as GitHub Actions. From `rally-next/`, run the checks:
+
+```sh
+npm run lint
+NEXT_TELEMETRY_DISABLED=1 npm run typecheck
+npm test
+NEXT_TELEMETRY_DISABLED=1 npm run build
+```
+
+Then use the browser for these checks. Cell names below use columns A–C from left to right and rows 1–3 from top to bottom.
 
 | Check | Steps and expected result |
 | --- | --- |
@@ -68,3 +77,16 @@ Run the production build, then use the browser for these checks. Cell names belo
 | Solo result | On a fresh solo board, play A1, B1, A2, waiting for O after each move. The CPU wins and only the solo O score increases. |
 | Keyboard | Tab to the board, move with the arrow keys, and place a mark with Space or Enter. Check that focus is visible on the board and the mode and round controls. |
 | Layout | At 701 × 580, 1280 × 580, and 1280 × 850 CSS pixels, check that the full board, status, scoreboard, controls, tip, and footer fit without scrolling. At 390 px wide, check that the controls stack below the board. At 701 × 390, scroll to the controls and footer. |
+
+## GitHub Actions
+
+- [Next.js CI](../.github/workflows/nextjs.yml) runs on pushes and pull requests targeting `main`. It installs locked dependencies, lints, typechecks, runs the game tests, and builds the app.
+- [GitHub Pages](../.github/workflows/pages.yml) builds the static export with the Pages base path and deploys it from `main`. It runs on pushes to `main` and can also be started from the Actions tab. To activate deployment, set the repository's **Settings → Pages → Source** to **GitHub Actions**. [GitHub Pages setup](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+
+To check the project-site asset paths locally, build with the repository's base path:
+
+```sh
+NEXT_TELEMETRY_DISABLED=1 NEXT_PUBLIC_BASE_PATH=/Tic-Tac-Toe npm run build
+```
+
+The generated HTML should reference assets under `/Tic-Tac-Toe/_next/`. Run the standard build again to restore the root-path export for the local preview.

@@ -1,0 +1,53 @@
+name: Next.js CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: rally-next
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: rally-next/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Test
+        run: npm test
+
+      - name: Cache Next.js build
+        uses: actions/cache@v4
+        with:
+          path: rally-next/.next/cache
+          key: ${{ runner.os }}-nextjs-ci-${{ hashFiles('rally-next/package-lock.json') }}-${{ hashFiles('rally-next/app/**', 'rally-next/next.config.ts', 'rally-next/tsconfig.json') }}
+          restore-keys: |
+            ${{ runner.os }}-nextjs-ci-${{ hashFiles('rally-next/package-lock.json') }}-
+
+      - name: Build
+        run: npm run build
