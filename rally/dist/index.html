@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101612"><title>Rally Grid · Tic-Tac-Toe</title><link rel="stylesheet" href="style.css"><script defer src="game.js"></script></head>
+<body><header><div class="bar"><a href="./" class="brand"><i class="stripes"></i>RALLY GRID</a><button id="sound" aria-pressed="false">♪ &nbsp; Sound off</button></div></header>
+<main><div class="heading"><div class="eyebrow"><i></i> TABLETOP ARCADE</div><h1>TIC-TAC-TOE<span>.</span></h1></div>
+<div class="layout"><section class="arena" aria-label="Game board"><div class="arenaHead"><b><span class="signal"></span> LIVE BOARD</b><span id="round"></span></div><div class="board" id="board"></div><div class="status" role="status"><i></i><strong id="status"></strong></div></section>
+<aside><section class="panel"><h2><span class="icon">☷</span> SCOREBOARD</h2><div class="scores"><div><span class="symbol x">×</span><b id="sx">0</b><small>Player X</small></div><div><span class="symbol tie">=</span><b id="sd">0</b><small>Draws</small></div><div><span class="symbol o">○</span><b id="so">0</b><small id="oName">Player O</small></div></div></section>
+<section class="panel controls"><h2><span class="icon">⚙</span> MATCH SETUP</h2><label>Game mode</label><div class="modes"><button id="friend">♧ &nbsp; 2 Players</button><button id="cpu">▣ &nbsp; vs CPU</button></div><hr><button id="restart">↻ &nbsp; Restart round</button></section>
+<section class="tip"><div class="mini" aria-hidden="true"><span>×</span><span></span><span></span><span></span><span>×</span><span></span><span></span><span></span><span>×</span></div><div><h3>THREE IN A ROW</h3><p>Line up three marks across, down, or diagonally to win.</p></div></section></aside></div>
+<footer><span>RALLY GRID <i>/</i> CLASSIC SERIES</span><span class="checks"></span></footer></main></body></html>
